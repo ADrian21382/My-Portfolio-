@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Adrian Ondong – Portfolio</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f2f2f7;
+      color: #111;
+      font-size: 14px;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── HEADER ── */
+    .header {
+      background: #fff;
+      padding: 20px 16px 20px;
+      border-bottom: 1px solid #e5e5ea;
+    }
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #ddd;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .header-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .name {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .verified {
+      width: 17px; height: 17px;
+      background: #1d9bf0;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .verified svg { width: 9px; height: 9px; }
+    .location {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #777;
+    }
+    .location svg { width: 11px; height: 11px; flex-shrink: 0; }
+    .tagline {
+      font-size: 12px;
+      color: #444;
+      font-weight: 500;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #1a56db;
+      color: #fff;
+      border-radius: 20px;
+      padding: 4px 11px;
+      font-size: 11px;
+      font-weight: 600;
+      width: fit-content;
+    }
+    .badge svg { width: 11px; height: 11px; }
+
+    /* ── SOCIAL BAR ── */
+    .social-bar {
+      background: #fff;
+      border-bottom: 1px solid #e5e5ea;
+      padding: 14px 16px;
+    }
+    .social-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 20px;
+      background: #111;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.15s, transform 0.1s;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .social-link:hover { opacity: 0.75; transform: translateY(-2px); }
+    .social-icon {
+      width: 16px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    @media (max-width: 480px) {
+      .social-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .social-link {
+        justify-content: center;
+        padding: 9px 12px;
+      }
+    }
+
+    /* ── MAIN ── */
+    .main {
+      max-width: 680px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 18px;
+      border: 1px solid #e5e5ea;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #111;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-title svg {
+      flex-shrink: 0;
+    }
+
+    /* ABOUT */
+    .about-text {
+      font-size: 13px;
+      line-height: 1.7;
+      color: #333;
+    }
+    .about-text p + p { margin-top: 10px; }
+
+    /* SKILLS */
+    .stack-group + .stack-group { margin-top: 14px; }
+    .stack-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #aaa;
+      margin-bottom: 7px;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      background: #f2f2f7;
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #333;
+      border: 1px solid #e5e5ea;
+    }
+
+    /* EDUCATION */
+    .edu-item {
+      padding: 12px 0;
+      border-bottom: 1px solid #f2f2f7;
+    }
+    .edu-item:first-child { padding-top: 0; }
+    .edu-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .edu-level {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #bbb;
+      margin-bottom: 3px;
+    }
+    .edu-school {
+      font-size: 14px;
+      font-weight: 700;
+      color: #111;
+    }
+    .edu-meta {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #888;
+      margin-top: 4px;
+    }
+    .edu-meta svg { width: 11px; height: 11px; flex-shrink: 0; }
+    .edu-course {
+      font-size: 12px;
+      color: #555;
+      margin-top: 3px;
+      font-style: italic;
+    }
+    .edu-year {
+      font-size: 11px;
+      color: #bbb;
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .projects-grid { grid-template-columns: 1fr; gap: 10px; }
+    }
+    .project-card {
+      border: 1px solid #e5e5ea;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fafafa;
+      cursor: pointer;
+      transition: box-shadow 0.2s;
+    }
+    .project-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+    .project-thumb {
+      width: 100%;
+      height: 110px;
+      overflow: hidden;
+      background: #eee;
+    }
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .project-info {
+      padding: 10px 12px 12px;
+    }
+    .project-tag {
+      display: inline-block;
+      background: #111;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-bottom: 5px;
+    }
+    .project-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 3px;
+      line-height: 1.3;
+    }
+    .project-desc {
+      font-size: 11px;
+      color: #888;
+      line-height: 1.4;
+    }
+
+    /* CERTIFICATIONS */
+    .cert-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cert-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #e5e5ea;
+      background: #fafafa;
+      cursor: pointer;
+      transition: box-shadow 0.2s;
+    }
+    .cert-item:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+    .cert-thumb {
+      width: 64px;
+      height: 46px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #eee;
+    }
+    .cert-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cert-info { flex: 1; min-width: 0; }
+    .cert-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #111;
+      line-height: 1.3;
+    }
+    .cert-issuer {
+      font-size: 11px;
+      color: #888;
+      margin-top: 2px;
+    }
+    .cert-detail {
+      font-size: 11px;
+      color: #c9a227;
+      font-weight: 600;
+      margin-top: 3px;
+    }
+    .cert-arrow { flex-shrink: 0; }
+
+
+    /* GALLERY */
+    .gallery-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 18px;
+      border: 1px solid #e5e5ea;
+      overflow: hidden;
+    }
+    .gallery-scroll {
+      display: flex;
+      gap: 10px;
+      overflow-x: hidden;
+      
+      
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      
+      padding-bottom: 4px;
+    }
+    .gallery-scroll::-webkit-scrollbar { display: none; }
+    .gallery-scroll:active { cursor: grabbing; }
+    .gallery-item {
+      flex: 0 0 auto;
+      width: calc((100% - 30px) / 3.4);
+      aspect-ratio: 3 / 4;
+      border-radius: 12px;
+      overflow: hidden;
+      
+      position: relative;
+    }
+    @media (max-width: 520px) {
+      .gallery-item {
+        width: calc((100% - 20px) / 2.2);
+      }
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(100%);
+      transition: filter 0.35s ease;
+    }
+    .gallery-item:hover img {
+      filter: grayscale(0%);
+    }
+
+    /* FOOTER */
+    .site-footer {
+      max-width: 680px;
+      margin: 20px auto 40px;
+      padding: 16px;
+      text-align: center;
+      border-top: 1px solid #e5e5ea;
+      font-size: 12px;
+      color: #bbb;
+    }
+
+    /* ── MODALS ── */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      overflow-y: auto;
+      animation: modalFadeIn 0.22s ease;
+    }
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .modal-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 24px;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .back-btn:hover { background: rgba(255,255,255,0.2); transform: translateX(-2px); }
+    .modal-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .modal-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .modal-sub {
+      font-size: 13px;
+      color: #8899aa;
+      margin-bottom: 20px;
+    }
+    .modal-img {
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    }
+    .modal-img img { width: 100%; display: block; }
+    .modal-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 26px;
+      font-weight: 800;
+    }
+    .stat-label {
+      font-size: 10px;
+      color: #888;
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* CALC BUTTONS */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      padding: 12px;
+    }
+    .cb {
+      border: none;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: 500;
+      padding: 16px 6px;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    .cb:active { transform: scale(0.92); opacity: 0.75; }
+    .cb-dark  { background: #1a2d40; color: #ddeeff; }
+    .cb-green { background: #1e7a45; color: #7effa8; }
+    .cb-red   { background: #7a1e1e; color: #ffaaaa; }
+  </style>
+
+  <!-- ══ LOADING SCREEN STYLES ══ -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap');
+    #loadingScreen {
+      position: fixed; inset: 0; z-index: 99999;
+      background: #ffffff;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      overflow: hidden; cursor: default;
+    }
+    .pyramid-loader {
+      position: relative; width: 80px; height: 80px; margin-bottom: 36px;
+      transform-style: preserve-3d;
+      animation: pyramidSpin 2.4s linear infinite;
+    }
+    @keyframes pyramidSpin {
+      0%   { transform: rotateY(0deg) rotateX(20deg); }
+      100% { transform: rotateY(360deg) rotateX(20deg); }
+    }
+    .pyramid-face {
+      position: absolute; width: 0; height: 0;
+      border-left: 40px solid transparent; border-right: 40px solid transparent;
+      transform-origin: 50% 100%; opacity: 0.9;
+    }
+    .pyramid-face:nth-child(1) { border-bottom:70px solid #111; top:0;left:0; transform:rotateY(0deg)   rotateX(-20deg) translateZ(28px); }
+    .pyramid-face:nth-child(2) { border-bottom:70px solid #444; top:0;left:0; transform:rotateY(90deg)  rotateX(-20deg) translateZ(28px); }
+    .pyramid-face:nth-child(3) { border-bottom:70px solid #777; top:0;left:0; transform:rotateY(180deg) rotateX(-20deg) translateZ(28px); }
+    .pyramid-face:nth-child(4) { border-bottom:70px solid #aaa; top:0;left:0; transform:rotateY(270deg) rotateX(-20deg) translateZ(28px); }
+    .loader-progress-wrap {
+      width: 120px; height: 2px; background: #e5e5ea;
+      border-radius: 2px; overflow: hidden; margin-bottom: 40px;
+    }
+    .loader-progress-bar {
+      height: 100%; width: 0%; background: #111;
+      border-radius: 2px; transition: width 0.05s linear;
+    }
+    #introText {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      opacity: 0; transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      pointer-events: none; user-select: none; text-align: center;
+    }
+    #introText.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .intro-hi {
+      font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500;
+      letter-spacing: 3px; text-transform: uppercase; color: #999;
+    }
+    .intro-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(32px, 8vw, 52px); font-weight: 900;
+      color: #111; letter-spacing: -1px; line-height: 1.1;
+    }
+    .intro-name span {
+      display: inline-block; opacity: 0; transform: translateY(20px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .intro-welcome {
+      font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 400;
+      color: #888; letter-spacing: 1px; margin-top: 4px;
+      opacity: 0; transform: translateY(8px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .tap-hint {
+      margin-top: 32px; font-family: 'Inter', sans-serif;
+      font-size: 11px; font-weight: 500; letter-spacing: 2px;
+      text-transform: uppercase; color: #bbb; opacity: 0;
+      animation: tapPulse 1.6s ease-in-out infinite;
+      transition: opacity 0.5s ease;
+    }
+    .tap-hint.show { opacity: 1; }
+    @keyframes tapPulse { 0%,100%{opacity:0.3;} 50%{opacity:1;} }
+    #loadingScreen.exit {
+      animation: screenExit 0.5s cubic-bezier(0.7,0,1,1) forwards;
+      pointer-events: none;
+    }
+    @keyframes screenExit {
+      0%   { opacity:1; transform:scale(1); }
+      100% { opacity:0; transform:scale(1.04); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ LOADING SCREEN ══ -->
+<div id="loadingScreen">
+  <div class="pyramid-loader">
+    <div class="pyramid-face"></div>
+    <div class="pyramid-face"></div>
+    <div class="pyramid-face"></div>
+    <div class="pyramid-face"></div>
+  </div>
+  <div class="loader-progress-wrap">
+    <div class="loader-progress-bar" id="loaderBar"></div>
+  </div>
+  <div id="introText">
+    <div class="intro-hi">Hi, I'm</div>
+    <div class="intro-name" id="introName">
+      <span>A</span><span>d</span><span>r</span><span>i</span><span>a</span><span>n</span>&nbsp;<span>O</span><span>n</span><span>d</span><span>o</span><span>n</span><span>g</span>
+    </div>
+    <div class="intro-welcome" id="introWelcome">Welcome to my portfolio</div>
+    <div class="tap-hint" id="tapHint">Tap anywhere to enter</div>
+  </div>
+</div>
+
+<!-- ── HEADER ── -->
+<div class="header">
+  <div class="header-inner">
+    <div class="avatar">
+        <img src="profile.png" alt="Adrian Ondong" />
+      </div>
+    <div class="header-info">
+      <div class="name-row">
+        <span class="name">Adrian Ondong</span>
+        <span class="verified">
+          <svg viewBox="0 0 10 10" fill="none">
+            <polyline points="2,5.5 4.2,7.5 8,3" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </div>
+      <div class="location">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          <circle cx="12" cy="9" r="2.5"/>
+        </svg>
+        Sibutad, Zamboanga del Norte, Philippines
+      </div>
+      <div class="tagline">IT Student · Aspiring Frontend Developer · Digital Creator</div>
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10v6M2 10l10-7 10 7-10 7-10-7z"/>
+          <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/>
+        </svg>
+        BSIT Student – 2025
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SOCIAL LINKS ── -->
+<div class="social-bar">
+  <div class="social-inner">
+    <a href="https://www.facebook.com/share/1DakNeYrNM/" target="_blank" class="social-link">
+      <div class="social-icon">
+        <svg viewBox="0 0 24 24" fill="white" width="16" height="16">
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+        </svg>
+      </div>
+      <span>Facebook</span>
+    </a>
+    <a href="https://www.instagram.com/adrian_the_dodong?igsh=enRwNnBkMjVvbzdv" target="_blank" class="social-link">
+      <div class="social-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+          <rect x="2" y="2" width="20" height="20" rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="0.8" fill="white" stroke="none"/>
+        </svg>
+      </div>
+      <span>Instagram</span>
+    </a>
+    <a href="mailto:ondongadrian2004@gmail.com" class="social-link">
+      <div class="social-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+      </div>
+      <span>Gmail</span>
+    </a>
+    <a href="https://github.com/ADrian21382" target="_blank" class="social-link">
+      <div class="social-icon">
+        <svg viewBox="0 0 24 24" fill="white" width="16" height="16">
+          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+        </svg>
+      </div>
+      <span>GitHub</span>
+    </a>
+  </div>
+</div>
+
+<!-- ── MAIN ── -->
+<div class="main">
+
+  <!-- About -->
+  <div class="card">
+    <div class="card-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      About
+    </div>
+    <div class="about-text">
+      <p>I am an IT student and an aspiring frontend developer. I am currently developing my skills in JavaScript, Python, and PHP. I focus on building modern web applications and mobile apps. I also have skills in video editing and filmmaking. I enjoy creating coding tutorials to share knowledge and continuously improve my abilities.</p>
+    </div>
+  </div>
+
+  <!-- Skills -->
+  <div class="card">
+    <div class="card-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      Skills
+    </div>
+    <div class="stack-group">
+      <div class="stack-label">Video Production</div>
+      <div class="tags">
+        <span class="tag">Adobe Premiere Pro</span>
+        <span class="tag">Final Cut Pro</span>
+        <span class="tag">DaVinci Resolve</span>
+      </div>
+    </div>
+
+    <div class="stack-group">
+      <div class="stack-label">Development (Learning)</div>
+      <div class="tags">
+        <span class="tag">JavaScript</span>
+        <span class="tag">Python</span>
+        <span class="tag">PHP</span>
+        <span class="tag">HTML / CSS</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Education -->
+  <div class="card">
+    <div class="card-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-7 10 7-10 7-10-7z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+      Education Attainment
+    </div>
+    <div class="edu-item">
+      <div class="edu-level">Primary</div>
+      <div class="edu-school">Sibutad Central Elementary School</div>
+      <div class="edu-meta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          <circle cx="12" cy="9" r="2.5"/>
+        </svg>
+        Sibutad, Zamboanga del Norte
+      </div>
+      <div class="edu-year">2012 – 2018</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-level">Secondary</div>
+      <div class="edu-school">Sibutad National High School</div>
+      <div class="edu-meta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          <circle cx="12" cy="9" r="2.5"/>
+        </svg>
+        Sibutad, Zamboanga del Norte
+      </div>
+      <div class="edu-year">2018 – 2024</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-level">Tertiary</div>
+      <div class="edu-school">Colegio de San Francisco Javier</div>
+      <div class="edu-meta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          <circle cx="12" cy="9" r="2.5"/>
+        </svg>
+        East Pob. Rizal, Zamboanga del Norte
+      </div>
+      <div class="edu-course">Bachelor of Science in Information Technology</div>
+      <div class="edu-year">2025 – Present</div>
+    </div>
+  </div>
+
+  <!-- My Projects -->
+  <div class="card">
+    <div class="card-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      Projects
+    </div>
+    <div class="projects-grid">
+      <div class="project-card" onclick="openModal('calc-modal')">
+        <div class="project-thumb">
+          <img src="calcu.jpg" alt="Calculator" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </div>
+        <div class="project-info">
+          <div class="project-tag" style="background:#1e7a45;">Python</div>
+          <div class="project-name">Calculator</div>
+          <div class="project-desc">Scientific calculator built with Python.</div>
+        </div>
+      </div>
+      <div class="project-card" onclick="openModal('figma-modal')">
+        <div class="project-thumb">
+          <img src="figma.jpg" alt="UI/UX Figma" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </div>
+        <div class="project-info">
+          <div class="project-tag" style="background:#a259ff;">Figma</div>
+          <div class="project-name">UI/UX Design</div>
+          <div class="project-desc">LiveWorld app UI designed in Figma.</div>
+        </div>
+      </div>
+      <div class="project-card" onclick="openModal('bhms-modal')">
+        <div class="project-thumb">
+          <img src="BHMS.jpg" alt="BHMS" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </div>
+        <div class="project-info">
+          <div class="project-tag" style="background:#00a87a;">Website</div>
+          <div class="project-name">BHMS</div>
+          <div class="project-desc">Boarding House Management System.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Certifications -->
+  <div class="card">
+    <div class="card-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M9 21l3-3 3 3M12 14v4"/></svg>
+      Certifications
+    </div>
+    <div class="cert-list">
+      <div class="cert-item" onclick="openModal('cert1-modal')">
+        <div class="cert-thumb">
+          <img src="cert1.png" alt="Cert 1" />
+        </div>
+        <div class="cert-info">
+          <div class="cert-name">Certificate of Recognition</div>
+          <div class="cert-issuer">Colegio de San Francisco Javier</div>
+          <div class="cert-detail">CCS Honors · 90.90% GWA · Feb 2026</div>
+        </div>
+        <div class="cert-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </div>
+      <div class="cert-item" onclick="openModal('cert2-modal')">
+        <div class="cert-thumb">
+          <img src="cert2.png" alt="Cert 2" />
+        </div>
+        <div class="cert-info">
+          <div class="cert-name">Certificate of Recognition</div>
+          <div class="cert-issuer">Colegio de San Francisco Javier</div>
+          <div class="cert-detail">CCS Honors · 90.40% GWA · AY 2024–2025</div>
+        </div>
+        <div class="cert-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </div>
+      <div class="cert-item" onclick="openModal('cert3-modal')">
+        <div class="cert-thumb">
+          <img src="cert3.png" alt="Cert 3" />
+        </div>
+        <div class="cert-info">
+          <div class="cert-name">Certificate of Recognition</div>
+          <div class="cert-issuer">Colegio de San Francisco Javier</div>
+          <div class="cert-detail">CCS Honors · 90.12% GWA · AY 2025–2026</div>
+        </div>
+        <div class="cert-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </div>
+      <div class="cert-item" onclick="openModal('cert4-modal')">
+        <div class="cert-thumb">
+          <img src="cert4.png" alt="Cert 4" />
+        </div>
+        <div class="cert-info">
+          <div class="cert-name">Certificate of Completion</div>
+          <div class="cert-issuer">Earthwise Academy · Tech Solutions Inc.</div>
+          <div class="cert-detail">Work Immersion Program – ICT Strand</div>
+        </div>
+        <div class="cert-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- Gallery -->
+  <div class="gallery-card">
+    <div class="card-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      Gallery
+    </div>
+    <div class="gallery-scroll" id="galleryScroll">
+      <!-- 🖼️ PALITAN MO ANG src="photo1.jpg" hanggang photo10.jpg NG TUNAY MONG MGA LARAWAN -->
+      <div class="gallery-item"><img src="1.jpg" alt="Photo 1" /></div>
+      <div class="gallery-item"><img src="2.jpg" alt="Photo 2" /></div>
+      <div class="gallery-item"><img src="3.jpg" alt="Photo 3" /></div>
+      <div class="gallery-item"><img src="4.jpg" alt="Photo 4" /></div>
+      <div class="gallery-item"><img src="5.jpg" alt="Photo 5" /></div>
+      <div class="gallery-item"><img src="6.jpg" alt="Photo 6" /></div>
+      <div class="gallery-item"><img src="7.jpg" alt="Photo 7" /></div>
+      <div class="gallery-item"><img src="8.jpg" alt="Photo 8" /></div>
+      <div class="gallery-item"><img src="9.jpg" alt="Photo 9" /></div>
+      <div class="gallery-item"><img src="10.jpg" alt="Photo 10" /></div>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <div class="card">
+    <div class="card-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.38 2 2 0 0 1 3.57 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.29 6.29l.82-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Contact
+    </div>
+    <div class="cert-list">
+
+      <!-- Email -->
+      <a href="mailto:ondongadrian2004@gmail.com" class="cert-item" style="text-decoration:none;">
+        <div class="cert-thumb" style="background:#f2f2f7;display:flex;align-items:center;justify-content:center;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="cert-info">
+          <div class="cert-name">Email</div>
+          <div class="cert-issuer" style="font-size:10px;word-break:break-all;">ondongadrian2004@gmail.com</div>
+        </div>
+        <div class="cert-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </a>
+
+      <!-- Phone -->
+      <a href="tel:+639383173548" class="cert-item" style="text-decoration:none;">
+        <div class="cert-thumb" style="background:#f2f2f7;display:flex;align-items:center;justify-content:center;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.38 2 2 0 0 1 3.57 1h3a2 2 0 0 1 2 1.72c.15.76.36 1.5.63 2.21a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.29 6.29l.82-.82a2 2 0 0 1 2.11-.45c.71.27 1.45.48 2.21.63A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div class="cert-info">
+          <div class="cert-name">Let's Talk</div>
+          <div class="cert-issuer">0938 317 3548</div>
+        </div>
+        <div class="cert-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </a>
+
+      <!-- Messenger -->
+      <a href="https://m.me/qwertyadrian2004" target="_blank" class="cert-item" style="text-decoration:none;">
+        <div class="cert-thumb" style="background:#f2f2f7;display:flex;align-items:center;justify-content:center;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#111" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.145 2 11.243c0 2.921 1.458 5.53 3.746 7.237V21l2.689-1.483A10.4 10.4 0 0 0 12 19.8c5.523 0 10-4.145 10-9.243S17.523 2 12 2zm1.008 12.44-2.54-2.71-4.96 2.71 5.46-5.79 2.6 2.71 4.9-2.71-5.46 5.79z"/></svg>
+        </div>
+        <div class="cert-info">
+          <div class="cert-name">Messenger</div>
+          <div class="cert-issuer">Chat with me</div>
+        </div>
+        <div class="cert-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+
+</div>
+
+
+<!-- FOOTER -->
+<div class="site-footer">© 2026 Adrian Ondong. All rights reserved.</div>
+
+
+<!-- ═══════════════════════════════════════
+     MODALS
+═══════════════════════════════════════ -->
+
+<!-- CALCULATOR MODAL -->
+<div id="calc-modal" class="modal" style="background:#0d1b2a;">
+  <div class="modal-inner">
+    <button class="back-btn" onclick="closeModal('calc-modal')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to Portfolio
+    </button>
+    <div class="modal-badge" style="background:#2a9d5c;">Python</div>
+    <div class="modal-title">Calculator</div>
+    <div class="modal-sub">A scientific calculator built using Python.</div>
+    <div style="background:#0f1f2e;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,0.07);box-shadow:0 20px 60px rgba(0,0,0,0.5);">
+      <div style="background:#0a1520;padding:24px 20px 16px;text-align:right;">
+        <div id="calc-expr" style="font-size:12px;color:#445566;min-height:16px;margin-bottom:4px;font-family:monospace;word-break:break-all;"></div>
+        <div id="calc-display" style="font-size:44px;font-weight:300;color:#fff;min-height:54px;word-break:break-all;letter-spacing:-1px;">0</div>
+      </div>
+      <div class="calc-grid">
+        <button class="cb cb-dark" onclick="calcBtn('(')">(</button>
+        <button class="cb cb-dark" onclick="calcBtn(')')">)</button>
+        <button class="cb cb-green" onclick="calcBtn('sqrt')">√</button>
+        <button class="cb cb-green" onclick="calcBtn('sin')">sin</button>
+        <button class="cb cb-green" onclick="calcBtn('cos')">cos</button>
+        <button class="cb cb-green" onclick="calcBtn('tan')">tan</button>
+        <button class="cb cb-green" onclick="calcBtn('log')">log</button>
+        <button class="cb cb-green" onclick="calcBtn('ln')">ln</button>
+        <button class="cb cb-dark" onclick="calcBtn('pi')">π</button>
+        <button class="cb cb-dark" onclick="calcBtn('e_const')">e</button>
+        <button class="cb cb-dark" onclick="calcBtn('7')">7</button>
+        <button class="cb cb-dark" onclick="calcBtn('8')">8</button>
+        <button class="cb cb-dark" onclick="calcBtn('9')">9</button>
+        <button class="cb cb-red" onclick="calcBtn('/')">÷</button>
+        <button class="cb cb-red" onclick="calcBtn('^')">^</button>
+        <button class="cb cb-dark" onclick="calcBtn('4')">4</button>
+        <button class="cb cb-dark" onclick="calcBtn('5')">5</button>
+        <button class="cb cb-dark" onclick="calcBtn('6')">6</button>
+        <button class="cb cb-red" onclick="calcBtn('*')">×</button>
+        <button class="cb cb-red" onclick="calcBtn('-')">−</button>
+        <button class="cb cb-dark" onclick="calcBtn('1')">1</button>
+        <button class="cb cb-dark" onclick="calcBtn('2')">2</button>
+        <button class="cb cb-dark" onclick="calcBtn('3')">3</button>
+        <button class="cb cb-red" onclick="calcBtn('+')">+</button>
+        <button class="cb cb-red" onclick="calcBtn('=')">=</button>
+        <button class="cb cb-dark" onclick="calcBtn('0')">0</button>
+        <button class="cb cb-dark" onclick="calcBtn('.')">.</button>
+        <button class="cb cb-dark" onclick="calcBtn('00')">00</button>
+        <button class="cb cb-red" onclick="calcBtn('C')">C</button>
+        <button class="cb cb-red" onclick="calcBtn('del')">⌫</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FIGMA MODAL -->
+<div id="figma-modal" class="modal" style="background:#1a1a2e;">
+  <div class="modal-inner">
+    <button class="back-btn" onclick="closeModal('figma-modal')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to Portfolio
+    </button>
+    <div class="modal-badge" style="background:#a259ff;">Figma</div>
+    <div class="modal-title">UI/UX Design</div>
+    <div class="modal-sub">LiveWorld — Sustainability meets live streaming.</div>
+    <div class="modal-img">
+      <img src="figma.jpg" alt="Figma" style="width:100%;display:block;border-radius:16px;" />
+    </div>
+    <a href="#" target="_blank" class="modal-btn" style="background:#a259ff;color:#fff;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+        <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+      </svg>
+      View Figma Prototype
+    </a>
+  </div>
+</div>
+
+<!-- BHMS MODAL -->
+<div id="bhms-modal" class="modal" style="background:#0a1a14;">
+  <div class="modal-inner">
+    <button class="back-btn" onclick="closeModal('bhms-modal')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to Portfolio
+    </button>
+    <div class="modal-badge" style="background:#00c896;color:#0a1a14;">Website</div>
+    <div class="modal-title">BHMS</div>
+    <div class="modal-sub">Boarding House Management System — All-in-one platform for landlords and tenants.</div>
+    <div class="modal-img">
+      <img src="BHMS.jpg" alt="BHMS" />
+    </div>
+    <div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:14px;margin-bottom:16px;">
+      <div style="font-size:11px;font-weight:700;color:#00c896;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">Features</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div style="font-size:13px;color:#cde;display:flex;align-items:center;gap:8px;"><span style="color:#00c896;">✓</span> Smart room &amp; tenant management</div>
+        <div style="font-size:13px;color:#cde;display:flex;align-items:center;gap:8px;"><span style="color:#00c896;">✓</span> Automated billing &amp; receipts</div>
+        <div style="font-size:13px;color:#cde;display:flex;align-items:center;gap:8px;"><span style="color:#00c896;">✓</span> Real-time maintenance tracking</div>
+        <div style="font-size:13px;color:#cde;display:flex;align-items:center;gap:8px;"><span style="color:#00c896;">✓</span> Role-based secure access</div>
+      </div>
+    </div>
+    <a href="https://aikestevenllagas15-boop.github.io/BHMS-PROJECT/#/login" target="_blank" class="modal-btn" style="background:#00c896;color:#0a1a14;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0a1a14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+        <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+      </svg>
+      Visit BHMS Website
+    </a>
+  </div>
+</div>
+
+<!-- CERT 1 MODAL -->
+<div id="cert1-modal" class="modal" style="background:#0e0e16;">
+  <div class="modal-inner" style="max-width:560px;">
+    <button class="back-btn" onclick="closeModal('cert1-modal')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to Portfolio
+    </button>
+    <div class="modal-badge" style="background:#c9a227;">🏅 Academic</div>
+    <div class="modal-title">Certificate of Recognition</div>
+    <div class="modal-sub">Colegio de San Francisco Javier · AY 2021–2025, 2nd Semester</div>
+    <div class="stats-row">
+      <div class="stat-box" style="background:rgba(201,162,39,0.12);border:1px solid rgba(201,162,39,0.25);">
+        <div class="stat-val" style="color:#c9a227;">90.90%</div>
+        <div class="stat-label">GWA</div>
+      </div>
+      <div class="stat-box" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);">
+        <div class="stat-val" style="color:#fff;font-size:18px;">CCS Honors</div>
+        <div class="stat-label">Distinction</div>
+      </div>
+    </div>
+    <div class="modal-img">
+      <img src="cert1.png" alt="Certificate of Recognition" />
+    </div>
+    <div style="font-size:11px;color:#555;text-align:center;margin-top:10px;">Given February 14, 2026</div>
+  </div>
+</div>
+
+<!-- CERT 2 MODAL -->
+<div id="cert2-modal" class="modal" style="background:#0e0e16;">
+  <div class="modal-inner" style="max-width:560px;">
+    <button class="back-btn" onclick="closeModal('cert2-modal')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to Portfolio
+    </button>
+    <div class="modal-badge" style="background:#c9a227;">🏅 Academic</div>
+    <div class="modal-title">Certificate of Recognition</div>
+    <div class="modal-sub">Colegio de San Francisco Javier · AY 2024–2025, 1st Semester</div>
+    <div class="stats-row">
+      <div class="stat-box" style="background:rgba(201,162,39,0.12);border:1px solid rgba(201,162,39,0.25);">
+        <div class="stat-val" style="color:#c9a227;">90.40%</div>
+        <div class="stat-label">GWA</div>
+      </div>
+      <div class="stat-box" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);">
+        <div class="stat-val" style="color:#fff;font-size:18px;">CCS Honors</div>
+        <div class="stat-label">Distinction</div>
+      </div>
+    </div>
+    <div class="modal-img">
+      <img src="cert2.png" alt="Certificate of Recognition" />
+    </div>
+    <div style="font-size:11px;color:#555;text-align:center;margin-top:10px;">Given February 14, 2026</div>
+  </div>
+</div>
+
+<!-- CERT 3 MODAL -->
+<div id="cert3-modal" class="modal" style="background:#0e0e16;">
+  <div class="modal-inner" style="max-width:560px;">
+    <button class="back-btn" onclick="closeModal('cert3-modal')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to Portfolio
+    </button>
+    <div class="modal-badge" style="background:#c9a227;">🏅 Academic</div>
+    <div class="modal-title">Certificate of Recognition</div>
+    <div class="modal-sub">Colegio de San Francisco Javier · AY 2025–2026, 1st Semester</div>
+    <div class="stats-row">
+      <div class="stat-box" style="background:rgba(201,162,39,0.12);border:1px solid rgba(201,162,39,0.25);">
+        <div class="stat-val" style="color:#c9a227;">90.12%</div>
+        <div class="stat-label">GWA</div>
+      </div>
+      <div class="stat-box" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);">
+        <div class="stat-val" style="color:#fff;font-size:18px;">CCS Honors</div>
+        <div class="stat-label">Distinction</div>
+      </div>
+    </div>
+    <div class="modal-img">
+      <img src="cert3.png" alt="Certificate of Recognition" />
+    </div>
+    <div style="font-size:11px;color:#555;text-align:center;margin-top:10px;">Given February 14, 2026</div>
+  </div>
+</div>
+
+<!-- CERT 4 MODAL -->
+<div id="cert4-modal" class="modal" style="background:#0e0e16;">
+  <div class="modal-inner" style="max-width:560px;">
+    <button class="back-btn" onclick="closeModal('cert4-modal')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to Portfolio
+    </button>
+    <div class="modal-badge" style="background:#2563eb;">🎓 Completion</div>
+    <div class="modal-title">Certificate of Completion</div>
+    <div class="modal-sub">Earthwise Academy · Tech Solutions Inc.</div>
+    <div style="background:rgba(37,99,235,0.1);border:1px solid rgba(37,99,235,0.25);border-radius:12px;padding:14px;margin-bottom:16px;">
+      <div style="font-size:12px;color:#93c5fd;font-weight:600;margin-bottom:4px;">Work Immersion Program</div>
+      <div style="font-size:13px;color:#dde;">Senior High School – ICT Strand · Real-world IT Environment</div>
+    </div>
+    <div class="modal-img">
+      <img src="cert4.png" alt="Certificate of Completion" />
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ BACKGROUND MUSIC PLAYER ══ -->
+<audio id="bgMusic" loop preload="auto">
+  <!-- 🎵 PALITAN MO LANG ANG "your-music.mp3" NG TAMANG FILENAME NG MUSIC MO -->
+  <source src="Timeless.mp3" type="audio/mpeg">
+  <source src="your-music.ogg" type="audio/ogg">
+</audio>
+
+<!-- Floating Music Player Widget (hidden) -->
+<div id="musicPlayer" style="
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  align-items: center;
+  gap: 10px;
+  background: rgba(17,17,24,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 50px;
+  padding: 10px 16px 10px 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  transition: opacity 0.3s, transform 0.3s;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+">
+  <!-- Animated music bars icon -->
+  <div id="musicBars" style="display:flex;align-items:flex-end;gap:2px;height:18px;width:18px;flex-shrink:0;">
+    <div class="bar" style="width:3px;background:#1d9bf0;border-radius:2px;animation:barBounce 0.8s ease-in-out infinite;"></div>
+    <div class="bar" style="width:3px;background:#1d9bf0;border-radius:2px;animation:barBounce 0.8s ease-in-out infinite 0.15s;"></div>
+    <div class="bar" style="width:3px;background:#1d9bf0;border-radius:2px;animation:barBounce 0.8s ease-in-out infinite 0.3s;"></div>
+    <div class="bar" style="width:3px;background:#1d9bf0;border-radius:2px;animation:barBounce 0.8s ease-in-out infinite 0.45s;"></div>
+  </div>
+  <span id="musicLabel" style="font-size:12px;color:#e8e4dd;font-weight:500;white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis;">Playing music...</span>
+  <button id="musicToggleBtn" onclick="toggleMusic()" style="
+    background: rgba(255,255,255,0.12);
+    border: none;
+    border-radius: 50%;
+    width: 28px; height: 28px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s;
+  " title="Toggle music">
+    <svg id="musicIcon" width="12" height="12" viewBox="0 0 24 24" fill="#fff">
+      <!-- pause icon by default -->
+      <rect x="6" y="4" width="4" height="16" rx="1"/>
+      <rect x="14" y="4" width="4" height="16" rx="1"/>
+    </svg>
+  </button>
+</div>
+
+<style>
+  @keyframes barBounce {
+    0%, 100% { height: 4px; }
+    50% { height: 16px; }
+  }
+  #musicPlayer.paused #musicBars .bar {
+    animation-play-state: paused;
+    height: 4px;
+  }
+  #musicToggleBtn:hover { background: rgba(255,255,255,0.22) !important; }
+</style>
+
+<!-- ══ LOADING SCREEN SCRIPT ══ -->
+<script>
+(function() {
+  var ls       = document.getElementById('loadingScreen');
+  var bar      = document.getElementById('loaderBar');
+  var pyWrap   = ls.querySelector('.pyramid-loader');
+  var progWrap = ls.querySelector('.loader-progress-wrap');
+  var intro    = document.getElementById('introText');
+  var welcome  = document.getElementById('introWelcome');
+  var tapHint  = document.getElementById('tapHint');
+  var letters  = Array.from(document.querySelectorAll('#introName span'));
+  var progress = 0, introShown = false, dismissed = false;
+
+  document.body.style.overflow = 'hidden';
+
+  var barInt = setInterval(function() {
+    progress += 2;
+    if (progress > 100) progress = 100;
+    bar.style.width = progress + '%';
+    if (progress >= 100) { clearInterval(barInt); showIntro(); }
+  }, 40);
+
+  function showIntro() {
+    if (introShown) return;
+    introShown = true;
+    pyWrap.style.transition = 'opacity 0.4s';
+    pyWrap.style.opacity = '0';
+    progWrap.style.transition = 'opacity 0.4s';
+    progWrap.style.opacity = '0';
+    setTimeout(function() {
+      pyWrap.style.display = 'none';
+      progWrap.style.display = 'none';
+      intro.classList.add('visible');
+      letters.forEach(function(l, i) {
+        setTimeout(function() {
+          l.style.opacity = '1';
+          l.style.transform = 'translateY(0)';
+        }, i * 55);
+      });
+      setTimeout(function() {
+        welcome.style.opacity = '1';
+        welcome.style.transform = 'translateY(0)';
+      }, letters.length * 55 + 100);
+      setTimeout(function() {
+        tapHint.classList.add('show');
+      }, letters.length * 55 + 400);
+    }, 420);
+  }
+
+  function dismiss() {
+    if (!introShown || dismissed) return;
+    dismissed = true;
+    ls.classList.add('exit');
+    setTimeout(function() {
+      ls.remove();
+      document.body.style.overflow = '';
+      initGallery();
+    }, 520);
+  }
+
+  ls.addEventListener('click', dismiss);
+  ls.addEventListener('touchend', function(e) { e.preventDefault(); dismiss(); }, { passive: false });
+})();
+</script>
+
+<!-- ══ MAIN SCRIPTS ══ -->
+<script>
+  /* ── MUSIC ── */
+  var _audio = document.getElementById('bgMusic');
+  var _player = document.getElementById('musicPlayer');
+  var _mIcon = document.getElementById('musicIcon');
+  var _mLabel = document.getElementById('musicLabel');
+  var _mStarted = false;
+
+  function showMusicPlayer() {
+    // Music player hidden
+  }
+  var _pauseIcon = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
+  var _playIcon  = '<polygon points="5,3 19,12 5,21"/>';
+  function setPlayingState(p) {
+    _mIcon.innerHTML = p ? _pauseIcon : _playIcon;
+    _player.classList[p ? 'remove' : 'add']('paused');
+  }
+  window.toggleMusic = function toggleMusic() {
+    if (_audio.paused) { _audio.play(); setPlayingState(true); }
+    else               { _audio.pause(); setPlayingState(false); }
+  };
+  function _tryPlay() {
+    if (_mStarted) return;
+    _audio.volume = 0.45;
+    var p = _audio.play();
+    if (p) p.then(function() { _mStarted=true; setPlayingState(true); showMusicPlayer(); }).catch(function(){});
+  }
+  function _onInteract() {
+    if (_mStarted) return;
+    _audio.volume = 0.45;
+    _audio.play().then(function() {
+      _mStarted=true; setPlayingState(true); showMusicPlayer();
+      ['mousemove','scroll','touchstart','keydown','click'].forEach(function(e){ document.removeEventListener(e,_onInteract); });
+    }).catch(function(){});
+  }
+  ['mousemove','scroll','touchstart','keydown','click'].forEach(function(e){ document.addEventListener(e,_onInteract,{passive:true}); });
+  window.addEventListener('load', _tryPlay);
+  _audio.addEventListener('loadedmetadata', function() {
+    var src = _audio.currentSrc || _audio.src;
+    if (src) {
+      var fn = src.split('/').pop().replace(/\.[^/.]+$/,'').replace(/[-_]/g,' ');
+      if (fn && fn !== 'your-music') _mLabel.textContent = '♪ ' + fn;
+    }
+  });
+
+  /* ── MODALS ── */
+  var _savedScrollY = 0;
+  window.openModal = function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    _savedScrollY = window.scrollY || window.pageYOffset || 0;
+    el.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  };
+  window.closeModal = function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.style.display = 'none';
+    document.body.style.overflow = '';
+    window.scrollTo(0, _savedScrollY);
+  };
+  var openModal = window.openModal;
+  var closeModal = window.closeModal;
+  document.querySelectorAll('.modal').forEach(function(m) {
+    m.addEventListener('click', function(e) { if (e.target === m) closeModal(m.id); });
+  });
+
+  /* ── CALCULATOR ── */
+  var _calcIn = '';
+  window.calcBtn = function calcBtn(val) {
+    var disp = document.getElementById('calc-display');
+    var expr = document.getElementById('calc-expr');
+    if (!disp) return;
+    if (val==='C')   { _calcIn=''; disp.textContent='0'; if(expr) expr.textContent=''; return; }
+    if (val==='del') { _calcIn=_calcIn.slice(0,-1); disp.textContent=_calcIn||'0'; return; }
+    if (val==='=') {
+      try {
+        if(expr) expr.textContent = _calcIn + ' =';
+        var s = _calcIn
+          .replace(/\^/g,'**').replace(/sin\(/g,'Math.sin(').replace(/cos\(/g,'Math.cos(')
+          .replace(/tan\(/g,'Math.tan(').replace(/log\(/g,'Math.log10(').replace(/ln\(/g,'Math.log(')
+          .replace(/sqrt\(/g,'Math.sqrt(').replace(/π/g,'Math.PI').replace(/ℯ/g,'Math.E');
+        var r = Function('"use strict";return('+s+')')();
+        r = parseFloat(r.toPrecision(10));
+        disp.textContent = r; _calcIn = String(r);
+      } catch(e) { disp.textContent='Error'; _calcIn=''; }
+      return;
+    }
+    var map={pi:'π',e_const:'ℯ',sqrt:'sqrt(',sin:'sin(',cos:'cos(',tan:'tan(',log:'log(',ln:'ln('};
+    _calcIn += (map[val]!==undefined) ? map[val] : val;
+    disp.textContent = _calcIn;
+  };
+
+  /* ── GALLERY AUTO-SCROLL ── */
+  window.initGallery = function initGallery() {
+    var el = document.getElementById('galleryScroll');
+    if (!el) return;
+    // Remove any existing clones first
+    el.querySelectorAll('.g-clone').forEach(function(c){ c.remove(); });
+    // Clone originals for seamless loop
+    var originals = Array.from(el.children);
+    originals.forEach(function(item) {
+      var clone = item.cloneNode(true);
+      clone.classList.add('g-clone');
+      el.appendChild(clone);
+    });
+    var speed = 0.6, paused = false;
+    function tick() {
+      if (!paused) {
+        el.scrollLeft += speed;
+        if (el.scrollLeft >= el.scrollWidth / 2) el.scrollLeft = 0;
+      }
+      requestAnimationFrame(tick);
+    }
+    el.addEventListener('mouseenter', function(){ paused=true; });
+    el.addEventListener('mouseleave', function(){ paused=false; });
+    el.addEventListener('touchstart', function(){ paused=true; }, { passive:true });
+    el.addEventListener('touchend',   function(){ setTimeout(function(){ paused=false; }, 1200); }, { passive:true });
+    tick();
+  }
+
+</script>
+</body>
+</html>
