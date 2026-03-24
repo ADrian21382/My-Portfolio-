@@ -348,7 +348,6 @@
     }
     .cert-arrow { flex-shrink: 0; }
 
-
     /* GALLERY */
     .gallery-card {
       background: #fff;
@@ -361,11 +360,8 @@
       display: flex;
       gap: 10px;
       overflow-x: hidden;
-      
-      
       scrollbar-width: none;
       -ms-overflow-style: none;
-      
       padding-bottom: 4px;
     }
     .gallery-scroll::-webkit-scrollbar { display: none; }
@@ -376,7 +372,6 @@
       aspect-ratio: 3 / 4;
       border-radius: 12px;
       overflow: hidden;
-      
       position: relative;
     }
     @media (max-width: 520px) {
@@ -528,6 +523,322 @@
     .cb-dark  { background: #1a2d40; color: #ddeeff; }
     .cb-green { background: #1e7a45; color: #7effa8; }
     .cb-red   { background: #7a1e1e; color: #ffaaaa; }
+
+
+    /* ═══════════════════════════════════════
+       LAPTOP / DESKTOP RESUME LAYOUT
+       Only activates at 900px and above
+    ═══════════════════════════════════════ */
+    @media (min-width: 900px) {
+
+      body { background: #e8e8ed; }
+
+      /* Hide the mobile header/social bar */
+      .header,
+      .social-bar { display: none; }
+
+      /* Full-page resume container */
+      .resume-wrapper {
+        max-width: 1100px;
+        margin: 32px auto 48px;
+        padding: 0 24px;
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 0;
+        background: #fff;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 8px 48px rgba(0,0,0,0.14);
+        min-height: 90vh;
+      }
+
+      /* LEFT SIDEBAR */
+      .resume-sidebar {
+        background: #111;
+        padding: 36px 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        color: #fff;
+      }
+
+      .sidebar-avatar {
+        width: 96px;
+        height: 96px;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 3px solid rgba(255,255,255,0.15);
+        margin-bottom: 4px;
+      }
+      .sidebar-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+      .sidebar-name {
+        font-size: 22px;
+        font-weight: 800;
+        color: #fff;
+        letter-spacing: -0.4px;
+        line-height: 1.2;
+      }
+      .sidebar-title {
+        font-size: 11px;
+        color: #888;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        margin-top: 4px;
+      }
+      .sidebar-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: #1a56db;
+        color: #fff;
+        border-radius: 20px;
+        padding: 4px 11px;
+        font-size: 10px;
+        font-weight: 600;
+        width: fit-content;
+        margin-top: 6px;
+      }
+
+      .sidebar-section-title {
+        font-size: 9px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        color: #555;
+        margin-bottom: 10px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid #222;
+      }
+
+      .sidebar-location {
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+        font-size: 11px;
+        color: #aaa;
+        line-height: 1.5;
+      }
+      .sidebar-location svg { flex-shrink: 0; margin-top: 1px; }
+
+      .sidebar-contact-item {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 11px;
+        color: #ccc;
+        padding: 6px 0;
+        border-bottom: 1px solid #1a1a1a;
+        text-decoration: none;
+        transition: color 0.15s;
+      }
+      .sidebar-contact-item:last-child { border-bottom: none; }
+      .sidebar-contact-item:hover { color: #fff; }
+      .sidebar-contact-item svg { flex-shrink: 0; }
+
+      .sidebar-social-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+      .sidebar-social-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: #1c1c1c;
+        border: 1px solid #2a2a2a;
+        color: #ccc;
+        border-radius: 8px;
+        padding: 6px 10px;
+        font-size: 10px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background 0.15s, color 0.15s;
+        white-space: nowrap;
+      }
+      .sidebar-social-btn:hover { background: #2a2a2a; color: #fff; }
+
+      .sidebar-skill-item {
+        margin-bottom: 10px;
+      }
+      .sidebar-skill-label {
+        font-size: 10px;
+        color: #ccc;
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+      .sidebar-skill-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      .sidebar-skill-tag {
+        background: #1c1c1c;
+        border: 1px solid #2a2a2a;
+        color: #aaa;
+        border-radius: 6px;
+        padding: 3px 8px;
+        font-size: 10px;
+        font-weight: 500;
+      }
+
+      /* RIGHT MAIN CONTENT */
+      .resume-main {
+        padding: 36px 36px 48px;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        background: #fff;
+        overflow-y: auto;
+      }
+
+      .resume-section-title {
+        font-size: 13px;
+        font-weight: 800;
+        color: #111;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .resume-section-title::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: #e5e5ea;
+      }
+
+      /* About in resume */
+      .resume-about-text {
+        font-size: 13px;
+        line-height: 1.8;
+        color: #444;
+      }
+
+      /* Education in resume */
+      .resume-edu-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .resume-edu-item {
+        display: grid;
+        grid-template-columns: 90px 1fr;
+        gap: 16px;
+        padding: 14px 0;
+        border-bottom: 1px solid #f2f2f7;
+        align-items: start;
+      }
+      .resume-edu-item:last-child { border-bottom: none; }
+      .resume-edu-year-col {
+        font-size: 11px;
+        font-weight: 700;
+        color: #bbb;
+        padding-top: 2px;
+        line-height: 1.4;
+      }
+      .resume-edu-level {
+        font-size: 9px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: #ddd;
+        background: #333;
+        display: inline-block;
+        padding: 2px 7px;
+        border-radius: 4px;
+        margin-bottom: 4px;
+      }
+      .resume-edu-school {
+        font-size: 14px;
+        font-weight: 700;
+        color: #111;
+      }
+      .resume-edu-location {
+        font-size: 11px;
+        color: #999;
+        margin-top: 2px;
+      }
+      .resume-edu-course {
+        font-size: 11px;
+        color: #555;
+        margin-top: 2px;
+        font-style: italic;
+      }
+
+      /* Projects in resume */
+      .resume-projects-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      /* Certs in resume */
+      .resume-cert-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .resume-cert-item {
+        border: 1px solid #e5e5ea;
+        border-radius: 12px;
+        padding: 12px;
+        background: #fafafa;
+        cursor: pointer;
+        transition: box-shadow 0.2s;
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+      }
+      .resume-cert-item:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+      .resume-cert-thumb {
+        width: 52px;
+        height: 38px;
+        border-radius: 6px;
+        overflow: hidden;
+        flex-shrink: 0;
+        background: #eee;
+      }
+      .resume-cert-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+      /* Gallery in resume */
+      .resume-gallery-scroll {
+        display: flex;
+        gap: 10px;
+        overflow-x: hidden;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        padding-bottom: 4px;
+      }
+      .resume-gallery-scroll::-webkit-scrollbar { display: none; }
+      .resume-gallery-item {
+        flex: 0 0 auto;
+        width: calc((100% - 40px) / 5.2);
+        aspect-ratio: 3 / 4;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .resume-gallery-item img {
+        width: 100%; height: 100%;
+        object-fit: cover; display: block;
+        filter: grayscale(100%);
+        transition: filter 0.35s ease;
+      }
+      .resume-gallery-item:hover img { filter: grayscale(0%); }
+
+      /* Hide mobile-only main, show resume wrapper */
+      .mobile-only { display: none !important; }
+      .resume-wrapper { display: grid; }
+      .site-footer { max-width: 1100px; }
+    }
+
+    /* On mobile, hide the resume wrapper elements */
+    @media (max-width: 899px) {
+      .resume-wrapper { display: none; }
+    }
+
   </style>
 
   <!-- ══ LOADING SCREEN STYLES ══ -->
@@ -634,8 +945,259 @@
   </div>
 </div>
 
+
+<!-- ═══════════════════════════════════════
+     LAPTOP RESUME LAYOUT (900px+)
+═══════════════════════════════════════ -->
+<div class="resume-wrapper">
+
+  <!-- LEFT SIDEBAR -->
+  <div class="resume-sidebar">
+
+    <!-- Profile -->
+    <div>
+      <div class="sidebar-avatar">
+        <img src="profile.png" alt="Adrian Ondong" />
+      </div>
+      <div class="sidebar-name" style="margin-top:14px;">Adrian Ondong</div>
+      <div class="sidebar-title">IT Student · Aspiring Frontend Developer</div>
+      <div class="sidebar-badge">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-7 10 7-10 7-10-7z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+        BSIT Student – 2025
+      </div>
+    </div>
+
+    <!-- Location -->
+    <div>
+      <div class="sidebar-section-title">Location</div>
+      <div class="sidebar-location">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Sibutad, Zamboanga del Norte, Philippines
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <div class="sidebar-section-title">Contact</div>
+      <a href="mailto:ondongadrian2004@gmail.com" class="sidebar-contact-item">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        ondongadrian2004@gmail.com
+      </a>
+      <a href="tel:+639383173548" class="sidebar-contact-item">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.38 2 2 0 0 1 3.57 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.29 6.29l.82-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        0938 317 3548
+      </a>
+      <a href="https://m.me/qwertyadrian2004" target="_blank" class="sidebar-contact-item">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.145 2 11.243c0 2.921 1.458 5.53 3.746 7.237V21l2.689-1.483A10.4 10.4 0 0 0 12 19.8c5.523 0 10-4.145 10-9.243S17.523 2 12 2zm1.008 12.44-2.54-2.71-4.96 2.71 5.46-5.79 2.6 2.71 4.9-2.71-5.46 5.79z"/></svg>
+        Messenger
+      </a>
+    </div>
+
+    <!-- Social -->
+    <div>
+      <div class="sidebar-section-title">Social</div>
+      <div class="sidebar-social-row">
+        <a href="https://www.facebook.com/share/1DakNeYrNM/" target="_blank" class="sidebar-social-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="11" height="11"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          Facebook
+        </a>
+        <a href="https://www.instagram.com/adrian_the_dodong?igsh=enRwNnBkMjVvbzdv" target="_blank" class="sidebar-social-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+          Instagram
+        </a>
+        <a href="https://github.com/ADrian21382" target="_blank" class="sidebar-social-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="11" height="11"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div>
+      <div class="sidebar-section-title">Skills</div>
+      <div class="sidebar-skill-item">
+        <div class="sidebar-skill-label">Video Production</div>
+        <div class="sidebar-skill-tags">
+          <span class="sidebar-skill-tag">Adobe Premiere Pro</span>
+          <span class="sidebar-skill-tag">Final Cut Pro</span>
+          <span class="sidebar-skill-tag">DaVinci Resolve</span>
+        </div>
+      </div>
+      <div class="sidebar-skill-item">
+        <div class="sidebar-skill-label">Development (Learning)</div>
+        <div class="sidebar-skill-tags">
+          <span class="sidebar-skill-tag">JavaScript</span>
+          <span class="sidebar-skill-tag">Python</span>
+          <span class="sidebar-skill-tag">PHP</span>
+          <span class="sidebar-skill-tag">HTML / CSS</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /resume-sidebar -->
+
+  <!-- RIGHT MAIN -->
+  <div class="resume-main">
+
+    <!-- About -->
+    <div>
+      <div class="resume-section-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        About
+      </div>
+      <div class="resume-about-text">
+        I am an IT student and an aspiring frontend developer. I am currently developing my skills in JavaScript, Python, and PHP. I focus on building modern web applications and mobile apps. I also have skills in video editing and filmmaking. I enjoy creating coding tutorials to share knowledge and continuously improve my abilities.
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div>
+      <div class="resume-section-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-7 10 7-10 7-10-7z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+        Education
+      </div>
+      <div class="resume-edu-grid">
+        <div class="resume-edu-item">
+          <div class="resume-edu-year-col">2012 – 2018</div>
+          <div>
+            <div class="resume-edu-level">Primary</div>
+            <div class="resume-edu-school">Sibutad Central Elementary School</div>
+            <div class="resume-edu-location">Sibutad, Zamboanga del Norte</div>
+          </div>
+        </div>
+        <div class="resume-edu-item">
+          <div class="resume-edu-year-col">2018 – 2024</div>
+          <div>
+            <div class="resume-edu-level">Secondary</div>
+            <div class="resume-edu-school">Sibutad National High School</div>
+            <div class="resume-edu-location">Sibutad, Zamboanga del Norte</div>
+          </div>
+        </div>
+        <div class="resume-edu-item">
+          <div class="resume-edu-year-col">2025 – Present</div>
+          <div>
+            <div class="resume-edu-level">Tertiary</div>
+            <div class="resume-edu-school">Colegio de San Francisco Javier</div>
+            <div class="resume-edu-location">East Pob. Rizal, Zamboanga del Norte</div>
+            <div class="resume-edu-course">Bachelor of Science in Information Technology</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projects -->
+    <div>
+      <div class="resume-section-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        Projects
+      </div>
+      <div class="resume-projects-grid">
+        <div class="project-card" onclick="openModal('calc-modal')">
+          <div class="project-thumb">
+            <img src="calcu.jpg" alt="Calculator" />
+          </div>
+          <div class="project-info">
+            <div class="project-tag" style="background:#1e7a45;">Python</div>
+            <div class="project-name">Calculator</div>
+            <div class="project-desc">Scientific calculator built with Python.</div>
+          </div>
+        </div>
+        <div class="project-card" onclick="openModal('figma-modal')">
+          <div class="project-thumb">
+            <img src="figma.jpg" alt="UI/UX Figma" />
+          </div>
+          <div class="project-info">
+            <div class="project-tag" style="background:#a259ff;">Figma</div>
+            <div class="project-name">UI/UX Design</div>
+            <div class="project-desc">LiveWorld app UI designed in Figma.</div>
+          </div>
+        </div>
+        <div class="project-card" onclick="openModal('bhms-modal')">
+          <div class="project-thumb">
+            <img src="BHMS.jpg" alt="BHMS" />
+          </div>
+          <div class="project-info">
+            <div class="project-tag" style="background:#00a87a;">Website</div>
+            <div class="project-name">BHMS</div>
+            <div class="project-desc">Boarding House Management System.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certifications -->
+    <div>
+      <div class="resume-section-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M9 21l3-3 3 3M12 14v4"/></svg>
+        Certifications
+      </div>
+      <div class="resume-cert-grid">
+        <div class="resume-cert-item" onclick="openModal('cert1-modal')">
+          <div class="resume-cert-thumb"><img src="cert1.png" alt="Cert 1" /></div>
+          <div class="cert-info">
+            <div class="cert-name">Certificate of Recognition</div>
+            <div class="cert-issuer">Colegio de San Francisco Javier</div>
+            <div class="cert-detail">90.90% GWA · Feb 2026</div>
+          </div>
+        </div>
+        <div class="resume-cert-item" onclick="openModal('cert2-modal')">
+          <div class="resume-cert-thumb"><img src="cert2.png" alt="Cert 2" /></div>
+          <div class="cert-info">
+            <div class="cert-name">Certificate of Recognition</div>
+            <div class="cert-issuer">Colegio de San Francisco Javier</div>
+            <div class="cert-detail">90.40% GWA · AY 2024–2025</div>
+          </div>
+        </div>
+        <div class="resume-cert-item" onclick="openModal('cert3-modal')">
+          <div class="resume-cert-thumb"><img src="cert3.png" alt="Cert 3" /></div>
+          <div class="cert-info">
+            <div class="cert-name">Certificate of Recognition</div>
+            <div class="cert-issuer">Colegio de San Francisco Javier</div>
+            <div class="cert-detail">90.12% GWA · AY 2025–2026</div>
+          </div>
+        </div>
+        <div class="resume-cert-item" onclick="openModal('cert4-modal')">
+          <div class="resume-cert-thumb"><img src="cert4.png" alt="Cert 4" /></div>
+          <div class="cert-info">
+            <div class="cert-name">Certificate of Completion</div>
+            <div class="cert-issuer">Earthwise Academy · Tech Solutions</div>
+            <div class="cert-detail">Work Immersion – ICT Strand</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gallery -->
+    <div>
+      <div class="resume-section-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Gallery
+      </div>
+      <div class="resume-gallery-scroll" id="resumeGalleryScroll">
+        <div class="resume-gallery-item"><img src="1.jpg" alt="Photo 1" /></div>
+        <div class="resume-gallery-item"><img src="2.jpg" alt="Photo 2" /></div>
+        <div class="resume-gallery-item"><img src="3.jpg" alt="Photo 3" /></div>
+        <div class="resume-gallery-item"><img src="4.jpg" alt="Photo 4" /></div>
+        <div class="resume-gallery-item"><img src="5.jpg" alt="Photo 5" /></div>
+        <div class="resume-gallery-item"><img src="6.jpg" alt="Photo 6" /></div>
+        <div class="resume-gallery-item"><img src="7.jpg" alt="Photo 7" /></div>
+        <div class="resume-gallery-item"><img src="8.jpg" alt="Photo 8" /></div>
+        <div class="resume-gallery-item"><img src="9.jpg" alt="Photo 9" /></div>
+        <div class="resume-gallery-item"><img src="10.jpg" alt="Photo 10" /></div>
+      </div>
+    </div>
+
+  </div><!-- /resume-main -->
+
+</div><!-- /resume-wrapper -->
+
+
+<!-- ═══════════════════════════════════════
+     MOBILE LAYOUT (unchanged, < 900px)
+═══════════════════════════════════════ -->
+
 <!-- ── HEADER ── -->
-<div class="header">
+<div class="header mobile-only">
   <div class="header-inner">
     <div class="avatar">
         <img src="profile.png" alt="Adrian Ondong" />
@@ -669,7 +1231,7 @@
 </div>
 
 <!-- ── SOCIAL LINKS ── -->
-<div class="social-bar">
+<div class="social-bar mobile-only">
   <div class="social-inner">
     <a href="https://www.facebook.com/share/1DakNeYrNM/" target="_blank" class="social-link">
       <div class="social-icon">
@@ -710,7 +1272,7 @@
 </div>
 
 <!-- ── MAIN ── -->
-<div class="main">
+<div class="main mobile-only">
 
   <!-- About -->
   <div class="card">
@@ -737,7 +1299,6 @@
         <span class="tag">DaVinci Resolve</span>
       </div>
     </div>
-
     <div class="stack-group">
       <div class="stack-label">Development (Learning)</div>
       <div class="tags">
@@ -842,61 +1403,43 @@
     </div>
     <div class="cert-list">
       <div class="cert-item" onclick="openModal('cert1-modal')">
-        <div class="cert-thumb">
-          <img src="cert1.png" alt="Cert 1" />
-        </div>
+        <div class="cert-thumb"><img src="cert1.png" alt="Cert 1" /></div>
         <div class="cert-info">
           <div class="cert-name">Certificate of Recognition</div>
           <div class="cert-issuer">Colegio de San Francisco Javier</div>
           <div class="cert-detail">CCS Honors · 90.90% GWA · Feb 2026</div>
         </div>
-        <div class="cert-arrow">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </div>
+        <div class="cert-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
       </div>
       <div class="cert-item" onclick="openModal('cert2-modal')">
-        <div class="cert-thumb">
-          <img src="cert2.png" alt="Cert 2" />
-        </div>
+        <div class="cert-thumb"><img src="cert2.png" alt="Cert 2" /></div>
         <div class="cert-info">
           <div class="cert-name">Certificate of Recognition</div>
           <div class="cert-issuer">Colegio de San Francisco Javier</div>
           <div class="cert-detail">CCS Honors · 90.40% GWA · AY 2024–2025</div>
         </div>
-        <div class="cert-arrow">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </div>
+        <div class="cert-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
       </div>
       <div class="cert-item" onclick="openModal('cert3-modal')">
-        <div class="cert-thumb">
-          <img src="cert3.png" alt="Cert 3" />
-        </div>
+        <div class="cert-thumb"><img src="cert3.png" alt="Cert 3" /></div>
         <div class="cert-info">
           <div class="cert-name">Certificate of Recognition</div>
           <div class="cert-issuer">Colegio de San Francisco Javier</div>
           <div class="cert-detail">CCS Honors · 90.12% GWA · AY 2025–2026</div>
         </div>
-        <div class="cert-arrow">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </div>
+        <div class="cert-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
       </div>
       <div class="cert-item" onclick="openModal('cert4-modal')">
-        <div class="cert-thumb">
-          <img src="cert4.png" alt="Cert 4" />
-        </div>
+        <div class="cert-thumb"><img src="cert4.png" alt="Cert 4" /></div>
         <div class="cert-info">
           <div class="cert-name">Certificate of Completion</div>
           <div class="cert-issuer">Earthwise Academy · Tech Solutions Inc.</div>
           <div class="cert-detail">Work Immersion Program – ICT Strand</div>
         </div>
-        <div class="cert-arrow">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </div>
+        <div class="cert-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
       </div>
     </div>
   </div>
-
-
 
   <!-- Gallery -->
   <div class="gallery-card">
@@ -905,7 +1448,6 @@
       Gallery
     </div>
     <div class="gallery-scroll" id="galleryScroll">
-      <!-- 🖼️ PALITAN MO ANG src="photo1.jpg" hanggang photo10.jpg NG TUNAY MONG MGA LARAWAN -->
       <div class="gallery-item"><img src="1.jpg" alt="Photo 1" /></div>
       <div class="gallery-item"><img src="2.jpg" alt="Photo 2" /></div>
       <div class="gallery-item"><img src="3.jpg" alt="Photo 3" /></div>
@@ -926,8 +1468,6 @@
       Contact
     </div>
     <div class="cert-list">
-
-      <!-- Email -->
       <a href="mailto:ondongadrian2004@gmail.com" class="cert-item" style="text-decoration:none;">
         <div class="cert-thumb" style="background:#f2f2f7;display:flex;align-items:center;justify-content:center;">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -936,12 +1476,8 @@
           <div class="cert-name">Email</div>
           <div class="cert-issuer" style="font-size:10px;word-break:break-all;">ondongadrian2004@gmail.com</div>
         </div>
-        <div class="cert-arrow">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </div>
+        <div class="cert-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
       </a>
-
-      <!-- Phone -->
       <a href="tel:+639383173548" class="cert-item" style="text-decoration:none;">
         <div class="cert-thumb" style="background:#f2f2f7;display:flex;align-items:center;justify-content:center;">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.38 2 2 0 0 1 3.57 1h3a2 2 0 0 1 2 1.72c.15.76.36 1.5.63 2.21a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.29 6.29l.82-.82a2 2 0 0 1 2.11-.45c.71.27 1.45.48 2.21.63A2 2 0 0 1 22 16.92z"/></svg>
@@ -950,12 +1486,8 @@
           <div class="cert-name">Let's Talk</div>
           <div class="cert-issuer">0938 317 3548</div>
         </div>
-        <div class="cert-arrow">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </div>
+        <div class="cert-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
       </a>
-
-      <!-- Messenger -->
       <a href="https://m.me/qwertyadrian2004" target="_blank" class="cert-item" style="text-decoration:none;">
         <div class="cert-thumb" style="background:#f2f2f7;display:flex;align-items:center;justify-content:center;">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="#111" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.145 2 11.243c0 2.921 1.458 5.53 3.746 7.237V21l2.689-1.483A10.4 10.4 0 0 0 12 19.8c5.523 0 10-4.145 10-9.243S17.523 2 12 2zm1.008 12.44-2.54-2.71-4.96 2.71 5.46-5.79 2.6 2.71 4.9-2.71-5.46 5.79z"/></svg>
@@ -964,17 +1496,12 @@
           <div class="cert-name">Messenger</div>
           <div class="cert-issuer">Chat with me</div>
         </div>
-        <div class="cert-arrow">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </div>
+        <div class="cert-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
       </a>
-
     </div>
   </div>
 
-
-</div>
-
+</div><!-- /main mobile-only -->
 
 <!-- FOOTER -->
 <div class="site-footer">© 2026 Adrian Ondong. All rights reserved.</div>
@@ -1049,10 +1576,7 @@
       <img src="figma.jpg" alt="Figma" style="width:100%;display:block;border-radius:16px;" />
     </div>
     <a href="#" target="_blank" class="modal-btn" style="background:#a259ff;color:#fff;">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-        <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
-      </svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
       View Figma Prototype
     </a>
   </div>
@@ -1068,9 +1592,7 @@
     <div class="modal-badge" style="background:#00c896;color:#0a1a14;">Website</div>
     <div class="modal-title">BHMS</div>
     <div class="modal-sub">Boarding House Management System — All-in-one platform for landlords and tenants.</div>
-    <div class="modal-img">
-      <img src="BHMS.jpg" alt="BHMS" />
-    </div>
+    <div class="modal-img"><img src="BHMS.jpg" alt="BHMS" /></div>
     <div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:14px;margin-bottom:16px;">
       <div style="font-size:11px;font-weight:700;color:#00c896;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">Features</div>
       <div style="display:flex;flex-direction:column;gap:7px;">
@@ -1081,10 +1603,7 @@
       </div>
     </div>
     <a href="https://aikestevenllagas15-boop.github.io/BHMS-PROJECT/#/login" target="_blank" class="modal-btn" style="background:#00c896;color:#0a1a14;">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0a1a14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-        <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
-      </svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0a1a14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
       Visit BHMS Website
     </a>
   </div>
@@ -1110,9 +1629,7 @@
         <div class="stat-label">Distinction</div>
       </div>
     </div>
-    <div class="modal-img">
-      <img src="cert1.png" alt="Certificate of Recognition" />
-    </div>
+    <div class="modal-img"><img src="cert1.png" alt="Certificate of Recognition" /></div>
     <div style="font-size:11px;color:#555;text-align:center;margin-top:10px;">Given February 14, 2026</div>
   </div>
 </div>
@@ -1137,9 +1654,7 @@
         <div class="stat-label">Distinction</div>
       </div>
     </div>
-    <div class="modal-img">
-      <img src="cert2.png" alt="Certificate of Recognition" />
-    </div>
+    <div class="modal-img"><img src="cert2.png" alt="Certificate of Recognition" /></div>
     <div style="font-size:11px;color:#555;text-align:center;margin-top:10px;">Given February 14, 2026</div>
   </div>
 </div>
@@ -1164,9 +1679,7 @@
         <div class="stat-label">Distinction</div>
       </div>
     </div>
-    <div class="modal-img">
-      <img src="cert3.png" alt="Certificate of Recognition" />
-    </div>
+    <div class="modal-img"><img src="cert3.png" alt="Certificate of Recognition" /></div>
     <div style="font-size:11px;color:#555;text-align:center;margin-top:10px;">Given February 14, 2026</div>
   </div>
 </div>
@@ -1185,21 +1698,17 @@
       <div style="font-size:12px;color:#93c5fd;font-weight:600;margin-bottom:4px;">Work Immersion Program</div>
       <div style="font-size:13px;color:#dde;">Senior High School – ICT Strand · Real-world IT Environment</div>
     </div>
-    <div class="modal-img">
-      <img src="cert4.png" alt="Certificate of Completion" />
-    </div>
+    <div class="modal-img"><img src="cert4.png" alt="Certificate of Completion" /></div>
   </div>
 </div>
 
 
-<!-- ══ BACKGROUND MUSIC PLAYER ══ -->
+<!-- ══ BACKGROUND MUSIC ══ -->
 <audio id="bgMusic" loop preload="auto">
-  <!-- 🎵 PALITAN MO LANG ANG "your-music.mp3" NG TAMANG FILENAME NG MUSIC MO -->
   <source src="Timeless.mp3" type="audio/mpeg">
   <source src="your-music.ogg" type="audio/ogg">
 </audio>
 
-<!-- Floating Music Player Widget (hidden) -->
 <div id="musicPlayer" style="
   display: none;
   position: fixed;
@@ -1221,7 +1730,6 @@
   transform: translateY(20px);
   pointer-events: none;
 ">
-  <!-- Animated music bars icon -->
   <div id="musicBars" style="display:flex;align-items:flex-end;gap:2px;height:18px;width:18px;flex-shrink:0;">
     <div class="bar" style="width:3px;background:#1d9bf0;border-radius:2px;animation:barBounce 0.8s ease-in-out infinite;"></div>
     <div class="bar" style="width:3px;background:#1d9bf0;border-radius:2px;animation:barBounce 0.8s ease-in-out infinite 0.15s;"></div>
@@ -1229,20 +1737,8 @@
     <div class="bar" style="width:3px;background:#1d9bf0;border-radius:2px;animation:barBounce 0.8s ease-in-out infinite 0.45s;"></div>
   </div>
   <span id="musicLabel" style="font-size:12px;color:#e8e4dd;font-weight:500;white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis;">Playing music...</span>
-  <button id="musicToggleBtn" onclick="toggleMusic()" style="
-    background: rgba(255,255,255,0.12);
-    border: none;
-    border-radius: 50%;
-    width: 28px; height: 28px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: background 0.15s;
-  " title="Toggle music">
+  <button id="musicToggleBtn" onclick="toggleMusic()" style="background:rgba(255,255,255,0.12);border:none;border-radius:50%;width:28px;height:28px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.15s;" title="Toggle music">
     <svg id="musicIcon" width="12" height="12" viewBox="0 0 24 24" fill="#fff">
-      <!-- pause icon by default -->
       <rect x="6" y="4" width="4" height="16" rx="1"/>
       <rect x="14" y="4" width="4" height="16" rx="1"/>
     </svg>
@@ -1250,14 +1746,8 @@
 </div>
 
 <style>
-  @keyframes barBounce {
-    0%, 100% { height: 4px; }
-    50% { height: 16px; }
-  }
-  #musicPlayer.paused #musicBars .bar {
-    animation-play-state: paused;
-    height: 4px;
-  }
+  @keyframes barBounce { 0%, 100% { height: 4px; } 50% { height: 16px; } }
+  #musicPlayer.paused #musicBars .bar { animation-play-state: paused; height: 4px; }
   #musicToggleBtn:hover { background: rgba(255,255,255,0.22) !important; }
 </style>
 
@@ -1295,18 +1785,10 @@
       progWrap.style.display = 'none';
       intro.classList.add('visible');
       letters.forEach(function(l, i) {
-        setTimeout(function() {
-          l.style.opacity = '1';
-          l.style.transform = 'translateY(0)';
-        }, i * 55);
+        setTimeout(function() { l.style.opacity = '1'; l.style.transform = 'translateY(0)'; }, i * 55);
       });
-      setTimeout(function() {
-        welcome.style.opacity = '1';
-        welcome.style.transform = 'translateY(0)';
-      }, letters.length * 55 + 100);
-      setTimeout(function() {
-        tapHint.classList.add('show');
-      }, letters.length * 55 + 400);
+      setTimeout(function() { welcome.style.opacity = '1'; welcome.style.transform = 'translateY(0)'; }, letters.length * 55 + 100);
+      setTimeout(function() { tapHint.classList.add('show'); }, letters.length * 55 + 400);
     }, 420);
   }
 
@@ -1335,9 +1817,7 @@
   var _mLabel = document.getElementById('musicLabel');
   var _mStarted = false;
 
-  function showMusicPlayer() {
-    // Music player hidden
-  }
+  function showMusicPlayer() {}
   var _pauseIcon = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
   var _playIcon  = '<polygon points="5,3 19,12 5,21"/>';
   function setPlayingState(p) {
@@ -1388,8 +1868,6 @@
     document.body.style.overflow = '';
     window.scrollTo(0, _savedScrollY);
   };
-  var openModal = window.openModal;
-  var closeModal = window.closeModal;
   document.querySelectorAll('.modal').forEach(function(m) {
     m.addEventListener('click', function(e) { if (e.target === m) closeModal(m.id); });
   });
@@ -1422,32 +1900,54 @@
 
   /* ── GALLERY AUTO-SCROLL ── */
   window.initGallery = function initGallery() {
+    // Mobile gallery
     var el = document.getElementById('galleryScroll');
-    if (!el) return;
-    // Remove any existing clones first
-    el.querySelectorAll('.g-clone').forEach(function(c){ c.remove(); });
-    // Clone originals for seamless loop
-    var originals = Array.from(el.children);
-    originals.forEach(function(item) {
-      var clone = item.cloneNode(true);
-      clone.classList.add('g-clone');
-      el.appendChild(clone);
-    });
-    var speed = 0.6, paused = false;
-    function tick() {
-      if (!paused) {
-        el.scrollLeft += speed;
-        if (el.scrollLeft >= el.scrollWidth / 2) el.scrollLeft = 0;
+    if (el) {
+      el.querySelectorAll('.g-clone').forEach(function(c){ c.remove(); });
+      var originals = Array.from(el.children);
+      originals.forEach(function(item) {
+        var clone = item.cloneNode(true);
+        clone.classList.add('g-clone');
+        el.appendChild(clone);
+      });
+      var speed = 0.6, paused = false;
+      function tick() {
+        if (!paused) {
+          el.scrollLeft += speed;
+          if (el.scrollLeft >= el.scrollWidth / 2) el.scrollLeft = 0;
+        }
+        requestAnimationFrame(tick);
       }
-      requestAnimationFrame(tick);
+      el.addEventListener('mouseenter', function(){ paused=true; });
+      el.addEventListener('mouseleave', function(){ paused=false; });
+      el.addEventListener('touchstart', function(){ paused=true; }, { passive:true });
+      el.addEventListener('touchend',   function(){ setTimeout(function(){ paused=false; }, 1200); }, { passive:true });
+      tick();
     }
-    el.addEventListener('mouseenter', function(){ paused=true; });
-    el.addEventListener('mouseleave', function(){ paused=false; });
-    el.addEventListener('touchstart', function(){ paused=true; }, { passive:true });
-    el.addEventListener('touchend',   function(){ setTimeout(function(){ paused=false; }, 1200); }, { passive:true });
-    tick();
-  }
 
+    // Laptop/desktop gallery
+    var el2 = document.getElementById('resumeGalleryScroll');
+    if (el2) {
+      el2.querySelectorAll('.g-clone').forEach(function(c){ c.remove(); });
+      var originals2 = Array.from(el2.children);
+      originals2.forEach(function(item) {
+        var clone = item.cloneNode(true);
+        clone.classList.add('g-clone');
+        el2.appendChild(clone);
+      });
+      var speed2 = 0.6, paused2 = false;
+      function tick2() {
+        if (!paused2) {
+          el2.scrollLeft += speed2;
+          if (el2.scrollLeft >= el2.scrollWidth / 2) el2.scrollLeft = 0;
+        }
+        requestAnimationFrame(tick2);
+      }
+      el2.addEventListener('mouseenter', function(){ paused2=true; });
+      el2.addEventListener('mouseleave', function(){ paused2=false; });
+      tick2();
+    }
+  };
 </script>
 </body>
 </html>
